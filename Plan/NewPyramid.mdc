@@ -1,20 +1,48 @@
 ---
-description: New Pyramid / Typography Section Component Analysis
+description: New Pyramid Component Analysis & Plan
 globs: app/components/NewPyramid.tsx
 ---
 
-# New Pyramid Component Analysis
+# New Pyramid Section
 
-## Visual Description
-- **Background**: Cream/Off-white (#F5F5F0).
-- **Content**: Large, centered text "The New Pyramid".
-- **Style**: Minimalist, strong typography.
+## Animation Sequence Analysis (Frames 69-107)
 
-## Functional Behavior (Inferred)
-- **Transition**: Sharp or smooth cut from Black (Stats) to Cream.
-- **Animation**: The text might scale up or reveal itself. It serves as a chapter marker.
+### Stage 1: The Misleading Past (Red Background)
+- **Context**: Starts on the full Red screen from the `Stats` component.
+- **Graphic**: The "Classic Food Pyramid" (1992 version) fades/scales in (Frame 73-74).
+- **Text**: "For decades we've been misled by guidance that prioritized highly processed food, and are now facing rates of unprecedented chronic disease." (Frame 78).
+- **Action**: Both elements PIN in place while background remains Red (or darkens?).
 
-## Implementation Plan
-- Simple flex container, centered.
-- `bg-cream`.
-- Large font size (clamp).
+### Stage 2: The Callout (Text Transition)
+- **Visuals**: Background remains dark/black (Frame 83+). Wait, Frame 73 background is BLACK. The red from Stats likely transitions to BLACK before or as this section starts.
+    - *Correction*: Frame 71 (Red) -> Frame 73 (Black with Pyramid). So there is a `Red -> Black` transition or the Pyramid section sits on top of Red and has a Black background that wipes in.
+- **Text Sequence**:
+    1. "For decades..." (Fade Out)
+    2. "We can solve this crisis." (Blurred/Fade In - Frame 83)
+    3. "For the first time, we're calling out the dangers of highly processed foods" (Frame 90).
+    4. "science and common sense." (Frame 91, 99).
+
+### Stage 3: The Reveal (Transition to Cream)
+- **Visuals**: Background switches to Dark/Black for "Introducing" (Frame 102/228).
+- **Text**: "Introducing" (Center).
+- **Action**: Background transitions to CREAM (Frame 107/230).
+- **Text**: "The New Pyramid" (Black text on Cream).
+
+## Implementation details
+
+- **Structure**: `h-[500vh]` (scroll space).
+- **Background**: Starts Black (z-index higher than Stats red?).
+- **Elements**:
+    - `PyramidImage`: Needs an asset (will use placeholder or similar).
+    - `Texts`: Multiple paragraphs absolutely positioned and animated.
+- **GSAP Timeline**:
+    1. **Enter**: Section wipes over Stats (or just starts). Background Black.
+    2. **Show Pyramid + Text 1**. Pin.
+    3. **Scroll**: Text 1 Fades Out. Pyramid Fades Out.
+    4. **Text 2** ("For the first time..."): Fades In -> Out.
+    5. **Text 3** ("Introducing"): Fades In -> Out.
+    6. **Transition**: Background to Cream.
+    7. **Text 4** ("The New Pyramid"): Scales In/Reveals.
+
+## Assets
+- Need a "1992 Food Pyramid" image. (Will use a placeholder or check `public` folder).
