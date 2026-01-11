@@ -1,0 +1,22 @@
+---
+description: Stats/Problem Section Component Analysis
+globs: app/components/Stats.tsx
+---
+
+# Stats Component Analysis
+
+## Visual Description
+- **Background**: Dark/Black (#0A0A0A).
+- **Text**: "The State of Our Health" (small label), "50% of Americans have prediabetes or diabetes" (Headline).
+- **Highlight**: "50%" is large and contained in a red box at the bottom right initially, or part of the text flow.
+- **Navigation**: Use of a pill-shaped indicator "State of Our Health" at the top.
+
+## Functional Behavior (Inferred)
+- **Transition**: Smooth color transition from Green (Hero) to Black.
+- **ScrollTrigger**: The text "prediabetes or diabetes" might be highlighted in red as user scrolls (Text Reveal).
+- **Pinning**: The section might pin while the "50%" block animates into view.
+
+## Implementation Plan
+- `section` with `bg-black` and `text-white`.
+- Use `gsap.timeline` with `ScrollTrigger`.
+- Scrub animation for text color change.

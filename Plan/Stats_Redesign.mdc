@@ -1,0 +1,45 @@
+---
+description: Redesigned Stats Component Analysis & Plan
+globs: app/components/Stats.tsx
+---
+
+# Stats Component Redesign
+
+## Animation Sequence Analysis (Frames 38-68)
+
+### Stage 1: "The State of Our Health"
+- **Visuals**: Dark Background. Small pill "State of Our Health" at top.
+- **Text 1**: "America is sick. The data is clear." (White text).
+- **Action**: Text pins in center.
+
+### Stage 2: "75% of adults..."
+- **Visuals**: Text changes/slides to "75% of adults report having at least one chronic condition".
+- **Red Block 1**: A large Red Box with "75%" enters from bottom right (or scales up).
+- **Position**: It occupies the right side, overlapping slightly.
+
+### Stage 3: "50% of Americans..."
+- **Visuals**: Text changes/slides to "50% of Americans have prediabetes or diabetes".
+- **Red Block 2**: A second Red Box with "50%" enters, stacking on top or in front of the 75% box.
+- **Visual Stacking**: Frame 60 shows them stacked or transitioning.
+
+### Stage 4: Red Fill (Transition)
+- **Visuals**: The Red Blocks expand or a new layer fills the screen completely RED (Frame 68).
+- **Outcome**: The entire screen becomes Red, likely serving as the background for the NEXT section ("The New Pyramid").
+
+## Implementation details
+
+- **Structure**: A container with `h-[400vh]` (scroll space) but `fixed/sticky` content.
+- **GSAP Logic**:
+    - `ScrollTrigger` with `pin: true` and `scrub: true`.
+    - **Timeline**:
+        1. `from(text1)`: Fade in/up.
+        2. `to(text1)`: Fade out/up.
+        3. `from(text2)`: Fade in/up.
+        4. `from(redBox75)`: Animate in from bottom-right `x: 100%, y: 100%` -> `0%`.
+        5. `to(text2)`: Fade out.
+        6. `from(text3)`: Fade in.
+        7. `from(redBox50)`: Animate in.
+        8. `to(redBox50)`: Scale up to `scale: 50` (or similar) to fill screen Red.
+
+## Components
+- `Stats.tsx`: Needs a complete rewrite to handle this multi-step sequence.

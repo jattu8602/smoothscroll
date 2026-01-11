@@ -1,0 +1,20 @@
+---
+description: New Pyramid / Typography Section Component Analysis
+globs: app/components/NewPyramid.tsx
+---
+
+# New Pyramid Component Analysis
+
+## Visual Description
+- **Background**: Cream/Off-white (#F5F5F0).
+- **Content**: Large, centered text "The New Pyramid".
+- **Style**: Minimalist, strong typography.
+
+## Functional Behavior (Inferred)
+- **Transition**: Sharp or smooth cut from Black (Stats) to Cream.
+- **Animation**: The text might scale up or reveal itself. It serves as a chapter marker.
+
+## Implementation Plan
+- Simple flex container, centered.
+- `bg-cream`.
+- Large font size (clamp).

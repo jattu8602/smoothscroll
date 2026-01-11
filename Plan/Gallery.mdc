@@ -1,0 +1,23 @@
+---
+description: Gallery / Eat Real Section Component Analysis
+globs: app/components/Gallery.tsx
+---
+
+# Gallery Component Analysis
+
+## Visual Description
+- **Background**: Dark/Black.
+- **Header**: "Eat Real".
+- **Content**: Three cards displayed horizontally (Carrots, Oats, Eggs). Center card (Oats) is larger/highlighted.
+- **Text**: "Oats" large label below.
+- **Footer**: Small text at the bottom.
+
+## Functional Behavior (Inferred)
+- **Carousel/Slider**: This looks like an interactive carousel.
+- **Hover/Active State**: The center item is expanded.
+- **Footer**: Static at the bottom.
+
+## Implementation Plan
+- `min-h-screen` dark section.
+- Flex layout for cards.
+- Hover effects using GSAP (scale up).

@@ -1,0 +1,20 @@
+---
+description: Resources Section Component Analysis
+globs: app/components/Resources.tsx
+---
+
+# Resources Component Analysis
+
+## Visual Description
+- **Background**: Cream/Off-white (continuation).
+- **Layout**: split view. Left side text/links ("Resources", "Explore the research...", "Download..."). Right side: Stack of cards.
+- **Cards**: "The Scientific Foundation...", "Daily Servings". Green and Black cards.
+
+## Functional Behavior (Inferred)
+- **Pinning**: The left side content (Text) likely pins while the right side (Cards) scrolls or creates a stacking effect.
+- **Card Animation**: As you scroll, cards might stack on top of each other or fan out.
+
+## Implementation Plan
+- CSS Grid or Flex.
+- `ScrollTrigger` to pin the left content.
+- `gsap` for card entrance animations (staggered).

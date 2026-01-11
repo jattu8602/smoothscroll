@@ -1,0 +1,22 @@
+---
+description: Hero Section Component Analysis
+globs: app/components/Hero.tsx
+---
+
+# Hero Component Analysis
+
+## Visual Description
+- **Background**: Solid green color (#1E8F43 approx).
+- **Elements**: 3D/Illustrated food items (Broccoli, Milk Carton, Apple?) floating in space.
+- **Layout**: Fullscreen (100vh).
+- **Typography**: Likely a large title (not fully visible in frame 1, but implied).
+
+## Functional Behavior (Inferred)
+- **Animation**: The floating elements likely have a parallax effect or a gentle float animation using GSAP.
+- **Scroll**: As the user scrolls down, the elements might disperse or move upwards to reveal the next section.
+
+## Implementation Plan
+- Use a container with `min-h-screen` and `bg-green-600`.
+- Position images absolutely.
+- Use `gsap.to` for floating animation (y-axis sine wave).
+- Use `ScrollTrigger` to move elements out on scroll.
